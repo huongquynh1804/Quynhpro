@@ -1,0 +1,10 @@
+{
+  "name": "digital-profile",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.cjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0"
+  }
+}

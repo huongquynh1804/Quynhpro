@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Profile | Homi Family</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="page-bg__plane page-bg__plane--1"></span>
+    <span class="page-bg__plane page-bg__plane--2"></span>
+    <span class="page-bg__bulb page-bg__bulb--1"></span>
+    <span class="page-bg__bulb page-bg__bulb--2"></span>
+    <span class="page-bg__chat"></span>
+    <span class="page-bg__plant"></span>
+    <span class="page-bg__blob page-bg__blob--1"></span>
+    <span class="page-bg__blob page-bg__blob--2"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Homi Family">
+      <span class="logo__homi"><span class="logo__h">H</span><span class="logo__o">O</span><span class="logo__m">M</span><span class="logo__i">I</span></span><span class="logo__family">FAMILY</span>
+    </a>
+  </header>
+
+  <main class="site-main" id="contact">
+    <div class="layout-grid">
+      <aside class="col-left">
+        <section class="joy-card joy-card--profile" id="about">
+          <div class="avatar-wrap avatar-wrap--joy">
+            <img src="20260415-183633.png" alt="Ảnh đại diện" class="avatar" width="200" height="200" />
+          </div>
+          <h1 class="profile-name">HƯƠNG QUỲNH</h1>
+          <p class="profile-title">Nhân viên P.RD tại Homi Hero</p>
+        </section>
+
+        <section class="joy-card joy-card--social" id="services">
+          <h2 class="joy-card__title">Social Media</h2>
+          <div class="social-row">
+            <a href="https://zalo.me/0838180420" target="_blank" rel="noopener noreferrer" class="social-pill" title="Zalo">
+              <div style="width: 84px; height: 84px;">
+                <img src="./zalo.png" style="width: 84px; height: 66px; margin: 10px 0;"/>
+              </div>
+              <span class="social-pill__label">Zalo</span>
+            </a>
+            <a href="https://www.facebook.com/nghuonquynhh/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Facebook">
+              <div style="width: 84px; height: 84px;">
+                <img src="./facebook.png" style="width: 84px; height: 70px; margin: 5px 0;" />
+              </div>
+              <span class="social-pill__label">Facebook</span>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-pill" title="Twitter">
+              <div style="width: 84px; height: 84px;">
+                <img src="./twitter.png" style="width: 84px; height: 84px;"/>
+              </div>  
+              <span class="social-pill__label">Twitter</span>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn">
+              <div style="width: 84px;">
+                <img src="./linkedin.png" style="width: 84px; height: 84px;"/>
+              </div>
+              <span class="social-pill__label">LinkedIn</span>
+            </a>
+          </div>
+        </section>
+      </aside>
+
+      <div class="col-right">
+        <section class="joy-card joy-card--message">
+          <h2 class="joy-card__heading">Để lại lời nhắn cho chúng tôi</h2>
+          <form class="gift-form joy-form" id="giftMessageForm" novalidate>
+            <label class="gift-form__label" for="giftSenderName">Tên của bạn:</label>
+            <input
+              type="text"
+              id="giftSenderName"
+              name="sender"
+              class="gift-form__input"
+              autocomplete="name"
+              maxlength="120"
+              placeholder="Nhập tên"
+            />
+            <label class="gift-form__label" for="giftMessageText">Lời nhắn:</label>
+            <textarea
+              id="giftMessageText"
+              name="message"
+              class="gift-form__textarea"
+              rows="4"
+              maxlength="800"
+              placeholder="Viết lời nhắn của bạn…"
+            ></textarea>
+            <p class="gift-form__error" id="giftFormError" role="alert" hidden></p>
+            <p class="gift-form__feedback" id="giftFormFeedback" role="status" aria-live="polite" hidden></p>
+            <button type="submit" class="btn-pill btn-pill--send gift-form__submit" id="giftFormSubmit">Gửi</button>
+          </form>
+        </section>
+
+        <div class="utility-row">
+          <div class="joy-card joy-card--utility">
+            <div class="utility-card__visual" aria-hidden="true">🎁</div>
+            <h3 class="utility-card__title">Quà Tặng</h3>
+            <button type="button" id="giftButton" class="btn-pill btn-pill--gift gift-button">
+              <span class="gift-button__spark" aria-hidden="true">✦</span>
+              Tặng quà
+            </button>
+          </div>
+          <div class="joy-card joy-card--utility">
+            <div class="utility-card__visual utility-card__visual--game" aria-hidden="true">🎮</div>
+            <h3 class="utility-card__title">Hoạt Động</h3>
+            <button type="button" id="flappyButton" class="btn-pill btn-pill--game flappy-button">
+              Chơi Trò Chơi
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <div
+    class="gift-modal"
+    id="giftModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="giftModalTitle"
+  >
+    <div class="gift-modal__dialog gift-modal__dialog--thanks">
+      <button type="button" class="gift-modal__dismiss" id="giftModalDismiss" aria-label="Đóng">×</button>
+      <div class="gift-modal__avatar-wrap" aria-hidden="true">
+        <img src="image.jpg" alt="Avatar" class="gift-modal__avatar" width="120" height="120" />
+      </div>
+      <div class="gift-modal__qr-wrap" aria-hidden="true">
+        <img src="./QR.png" alt="QR chuyển tiền ngân hàng" class="gift-modal__qr" width="180" height="180" />
+      </div>
+      <p class="gift-modal__eyebrow">LOVE YOU !!!</p>
+      <!-- <h2 id="giftModalTitle" class="gift-modal__title">HOMI HERO GỬI LỜI CẢM ƠN!</h2> -->
+      <p class="gift-modal__hint gift-modal__hint--solo">
+        Cảm ơn bạn đã luôn đồng hành cùng Homi Hero — chúc bạn một ngày tràn đầy năng lượng tích cực.
+      </p>
+      <button type="button" class="gift-modal__close" id="giftModalClose">Đóng</button>
+    </div>
+  </div>
+
+  <div
+    class="gift-modal flappy-modal"
+    id="flappyModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="flappyModalTitle"
+  >
+    <div class="gift-modal__dialog flappy-modal__dialog">
+      <button type="button" class="gift-modal__dismiss" data-flappy-dismiss aria-label="Đóng">×</button>
+      <p class="gift-modal__eyebrow">Mini game</p>
+      <h2 id="flappyModalTitle" class="gift-modal__title">Flappy Bird</h2>
+      <p class="gift-modal__hint flappy-modal__hint">Bay qua các cột — chạm màn hình hoặc phím Space.</p>
+      <div class="flappy-canvas-wrap">
+        <canvas id="flappyCanvas" width="360" height="560" aria-label="Flappy Bird"></canvas>
+      </div>
+      <button type="button" class="gift-modal__close" data-flappy-dismiss>Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    window.__TELEGRAM_API_URL__ = 'https://digital-profile-five.vercel.app/api/telegram';
+  </script>
+  <script src="script.js"></script>
+  <script src="flappy.js"></script>
+</body>
+</html>
